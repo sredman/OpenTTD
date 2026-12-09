@@ -811,13 +811,17 @@ struct ROADChunkHandler : ChunkHandler {
 	}
 };
 
+/** Description of the station instance allocator state. */
 static const SaveLoad _station_instance_desc[] = {
 	SaveLoad::Variable<VarFileType::U32>("next_instance_id", SLE_GLOBAL_ADDRESS(_next_station_instance_id)),
 };
 
+/** Compatibility table for #_station_instance_desc. */
 static const SaveLoadCompatTable _station_instance_sl_compat = {};
 
+/** Chunk handler for the STIN chunk, storing the station instance allocator state. */
 struct STINChunkHandler : ChunkHandler {
+	/** Create the STIN chunk handler. */
 	STINChunkHandler() : ChunkHandler("STIN", ChunkType::Table) {}
 
 	void Save() const override
@@ -839,6 +843,7 @@ struct STINChunkHandler : ChunkHandler {
 static const STNSChunkHandler STNS;
 static const STNNChunkHandler STNN;
 static const ROADChunkHandler ROAD;
+/** STIN chunk handler instance. */
 static const STINChunkHandler STIN;
 static const ChunkHandlerRef station_chunk_handlers[] = {
 	STNS,

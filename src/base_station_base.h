@@ -31,7 +31,10 @@ struct RoadStopTileData {
 	uint8_t animation_frame = 0;
 };
 
+/** The next unique instance identifier to assign to a created station or waypoint. */
 extern uint32_t _next_station_instance_id;
+
+/** Reset the station instance identifier allocator. */
 void InitializeStations();
 
 /** Base class for all station-ish types */

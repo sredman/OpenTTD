@@ -3287,8 +3287,9 @@ static bool ConRescoutTownA([[maybe_unused]] std::span<std::string_view> argv)
 	return true;
 }
 
-/** Cached station and waypoint IDs for station fixture console commands. */
+/** Cached station ID for station fixture console commands. */
 static StationID _fixture_station_id{};
+/** Cached waypoint ID for station fixture console commands. */
 static StationID _fixture_waypoint_id{};
 
 /** Setup station fixture command. @copydoc IConsoleCmdProc */

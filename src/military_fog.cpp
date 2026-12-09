@@ -216,6 +216,11 @@ void StationSnapshot::RecomputeAggregateFacilities()
 	this->is_oilrig = has_oilrig;
 }
 
+/**
+ * Get the station facilities present on a tile.
+ * @param tile the tile to inspect.
+ * @return the facilities of the station tile, or none if the tile is not a station tile.
+ */
 static StationFacilities GetTileStationFacilities(TileIndex tile)
 {
 	if (!IsTileType(tile, TileType::Station)) return StationFacilities{};

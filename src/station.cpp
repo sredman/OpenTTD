@@ -49,6 +49,18 @@ void RebuildStationKdtree()
 }
 
 
+/** The next unique instance identifier to assign to a created station or waypoint. */
+uint32_t _next_station_instance_id = 0;
+
+/**
+ * Reset the station instance identifier allocator.
+ * Called when a world is initialized so instance identifiers restart from one.
+ */
+void InitializeStations()
+{
+	_next_station_instance_id = 0;
+}
+
 BaseStation::~BaseStation()
 {
 	if (CleaningPool()) return;
